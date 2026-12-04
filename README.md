@@ -14,11 +14,13 @@ Alan Zhao 的个人主页 —— 嵌入式 / 汽车电子工程师（AUTOSAR · 
 
 | 区块 | 内容 |
 |---|---|
-| 个人画像 | 简介、任职经历时间线、技能标签 |
-| 公开项目 | 页面内置的公开仓库数据（剔除 fork 与本仓库），显示语言、话题、更新时间与 README 入口 |
-| 私有仓库 | 个人工具链 / AI 效率工程精选（仅展示，卡片标「私有」，不给链接） |
+| 头图 / 导航 | 姓名、方向与 GitHub 入口；滚动后导航由透明切换为实底 |
+| 关于我 | 三段式简介 + 通信协议栈 / 诊断与路由 / 平台与工具速览 |
+| 公开项目 | 页面内置的公开仓库数据（剔除 fork、本仓库与账号 profile 仓库），显示语言、话题、更新时间与 README 入口 |
+| 职业经历 | 只保留公司、岗位与方向，不展开项目细节 |
+| 侧栏 | 头像与数据概览、公告、技术标签云、站点信息 |
 
-另有浅色 / 深色主题切换、滚动入场动画等，并遵循 `prefers-reduced-motion`。
+另有浅色 / 深色主题切换、滚动收起导航、顶部阅读进度、返回顶部与入场动画，并遵循 `prefers-reduced-motion`。私有仓库不出现在页面上。
 
 ## 仓库结构
 
@@ -40,7 +42,7 @@ lighthouserc.json                 # Lighthouse 审计与评分门槛
 - 抓取器和无 JS 环境看不到运行时渲染的内容；
 - 仓库列表变动很慢，为它付运行时成本不划算。
 
-数据由 `scripts/sync_repos.py` 维护，页面底部会标出「同步于 ……」：
+数据由 `scripts/sync_repos.py` 维护，公开项目区块底部和侧栏会标出「同步于 ……」：
 
 ```bash
 python scripts/sync_repos.py               # 拉取 GitHub 并写回 index.html
@@ -66,13 +68,11 @@ python -m http.server 8000    # 访问 http://localhost:8000
 | `sync-repos.yml` | 每周一 + 手动 | 拉取公开仓库刷新页面内置数据并提交（Pages 随之重新发布） |
 | `lighthouse.yml` | push / PR / 手动 | LHCI 起本地静态服务器跑审计：无障碍 ≥ 0.9 为门槛，性能 / 最佳实践 / SEO 只给提示 |
 
-私有仓库链接与 `localhost` 预览地址在 `lychee.toml` 里被排除：前者匿名请求必然 404。
+`localhost` 预览地址在 `lychee.toml` 里被排除；页面不再展示私有仓库。
 
 `synced_at` 每次同步都会更新，因此每周都会产生一次提交——这同时避免了公共仓库闲置 60 天后，GitHub 自动停掉定时 workflow。
 
 ## 相关仓库
-
-公开：
 
 | 仓库 | 说明 |
 |---|---|
@@ -81,8 +81,6 @@ python -m http.server 8000    # 访问 http://localhost:8000
 | [omniview](https://github.com/zhaojiale2021/omniview) | Rust 桌面视频播放器，支持 360° 全景视频（ffmpeg-next + wgpu + egui） |
 | [autosar-busmirror-dissector](https://github.com/zhaojiale2021/autosar-busmirror-dissector) | AUTOSAR BusMirror 协议的 Wireshark Lua dissector + 测试报文生成器 |
 | [vscode-agent-sdk-update](https://github.com/zhaojiale2021/vscode-agent-sdk-update) | 预置 VS Code / Insiders 的 agent-host SDK 缓存，没有 Copilot 订阅也能用本地 agent |
-
-私有（主页上有简介，仓库本身不可访问）：`skills`、`agent-memory`、`doip-test`、`someip-test`、`personal-knowledge-base` 等。
 
 ## 说明
 

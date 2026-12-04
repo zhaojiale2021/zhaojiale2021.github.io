@@ -5,11 +5,8 @@ max_retries = 2
 retry_wait_time = 2
 accept = ["200..=204", "206", "429"]
 
-# localhost 只在本地预览时存在；私有仓库链接对匿名请求必然 404
+# localhost 只在本地预览时存在
 exclude = [
   "^http://localhost",
   "^http://127\\.0\\.0\\.1",
-]
-exclude_path = [
-  "^/zhaojiale2021/(skills|agent-memory|doip-test|someip-test|personal-knowledge-base|growth-roadmap|stock-trading|PCAN|Graduation-project)$",
 ]
