@@ -292,7 +292,7 @@
       padding: calc(60px + 90px) 20px 110px;
       /* 与参考站 full_page 一致：背景 fixed 视差，下滑时被内容区直接盖住 */
       background:
-        url("assets/hero-bg.jpg") center 30% / cover no-repeat fixed,
+        url("assets/hero-bg.jpg") right 30% / cover no-repeat fixed,
         linear-gradient(160deg, #081120 0%, #0c2540 55%, #123f63 100%);
       color: var(--hero-fg);
       text-align: center;
@@ -301,20 +301,17 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(5, 12, 24, .72), rgba(5, 12, 24, .48) 58%, rgba(5, 12, 24, .62));
+      background: linear-gradient(90deg, rgba(5, 12, 24, .72), rgba(5, 12, 24, .48) 58%, rgba(5, 12, 24, .28));
     }
     .hero-inner {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
-      gap: clamp(36px, 7vw, 88px);
-      align-items: center;
       width: 100%;
       max-width: 1120px;
       text-align: left;
     }
-    .hero-copy { max-width: 680px; }
+    .hero-copy { max-width: min(520px, 48%); }
     .hero-profile { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
     .hero-avatar {
       display: block;
@@ -380,74 +377,25 @@
       opacity: .5;
     }
     .hero-console {
-      position: relative;
-      overflow: hidden;
-      min-height: 330px;
-      padding: 22px;
-      border: 1px solid rgba(255, 255, 255, .16);
-      border-radius: 14px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .045));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    .hero-console::before {
-      content: "";
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      right: -70px;
-      bottom: -100px;
-      border: 1px solid rgba(73, 177, 245, .38);
-      border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(73, 177, 245, .035), 0 0 0 56px rgba(73, 177, 245, .025);
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, .25);
     }
     .console-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, .12);
-      color: rgba(255, 255, 255, .62);
+      color: rgba(255, 255, 255, .72);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11px;
-      letter-spacing: .04em;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
-    .console-status { display: inline-flex; align-items: center; gap: 7px; color: #a6ddff; }
-    .console-status i {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #55d68a;
-      box-shadow: 0 0 12px rgba(85, 214, 138, .75);
-    }
-    .console-main { position: relative; padding: 28px 0 24px; }
-    .console-kicker { display: block; margin-bottom: 9px; color: #81cffa; font-size: 10px; letter-spacing: .18em; }
-    .console-main strong { color: #fff; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; letter-spacing: -.02em; }
-    .console-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .console-grid div {
-      min-width: 0;
-      padding: 12px 8px;
-      border: 1px solid rgba(255, 255, 255, .10);
-      border-radius: 8px;
-      background: rgba(4, 13, 24, .26);
-      text-align: center;
-    }
-    .console-grid strong { display: block; color: #fff; font-size: 19px; line-height: 1.1; }
-    .console-grid span { display: block; margin-top: 5px; color: rgba(255, 255, 255, .58); font-size: 10px; }
-    .console-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .console-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .console-tags span {
-      padding: 4px 8px;
+      padding: 5px 10px;
+      border: 1px solid rgba(191, 228, 251, .25);
       border-radius: 999px;
-      background: rgba(73, 177, 245, .12);
+      background: rgba(5, 12, 24, .38);
       color: #bfe4fb;
-      font-size: 10px;
+      font-size: 12px;
     }
     .hero-profile, .hero-desc, .hero-actions, .hero-meta, .hero-console {
       animation: heroIn .9s cubic-bezier(.22, 1, .36, 1) backwards;
@@ -891,34 +839,33 @@
       .layout { grid-template-columns: 1fr; }
       .sidebar { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .profile-card { grid-row: span 2; }
-      .hero-inner { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+    }
+    @media (min-width: 901px) and (max-width: 1100px) and (orientation: landscape) {
+      .hero-copy { max-width: 38%; }
+    }
+    @media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
+      .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+        align-items: end;
+        padding: max(300px, 42svh) 20px 76px;
+        background: url("assets/hero-bg-mobile.webp") center top / cover no-repeat, #17132d;
+      }
+      .hero::before {
+        background: linear-gradient(180deg, rgba(5, 12, 24, .12) 0%, rgba(5, 12, 24, .12) 25%, rgba(5, 12, 24, .78) 65%, rgba(5, 12, 24, .88) 100%);
+      }
+      .hero-copy { max-width: 620px; }
+      .hero-profile { margin-bottom: 20px; }
+      .hero-avatar { width: 76px; height: 76px; }
+      .hero-console { margin-top: 22px; }
+      .hero h1 { font-size: clamp(36px, 12vw, 48px); }
+      .hero-desc { margin-bottom: 24px; }
+      .hero-meta { margin-top: 22px; row-gap: 8px; }
     }
     @media (max-width: 720px) {
       .nav-inner { height: 56px; gap: 12px; }
       .nav-links { display: none; }
       .theme-toggle { margin-left: auto; }
-      .hero {
-        min-height: 100vh;
-        min-height: 100svh;
-        padding: 96px 20px 76px;
-        /* iOS 不支持 fixed attachment，退回普通滚动 */
-        background-attachment: scroll;
-      }
-      .hero-inner { grid-template-columns: 1fr; gap: 24px; text-align: left; }
-      .hero-copy { max-width: 620px; }
-      .hero-profile { margin-bottom: 20px; }
-      .hero-avatar { width: 76px; height: 76px; }
-      .hero-console { min-height: 0; padding: 16px; }
-      .console-main { padding: 18px 0 16px; }
-      .console-main strong { font-size: 22px; }
-      .console-grid div { padding: 9px 5px; }
-      .console-tags { display: none; }
-      .hero h1 { font-size: clamp(36px, 12vw, 48px); }
-      .hero-desc { margin-bottom: 24px; }
-      .hero-meta { max-width: 280px; margin: 28px auto 0; row-gap: 8px; }
-      .hero-meta li { padding: 0 8px; }
-      .hero-meta li + li { padding-left: 16px; }
-      .hero-meta li + li::before { left: 3px; }
       .page { padding: 24px 16px 44px; }
       .card { padding: 20px; }
       .facts { grid-template-columns: 1fr; }
@@ -1000,27 +947,15 @@
           <li>自动驾驶域控</li>
           <li>主机厂量产项目</li>
         </ul>
+        <aside class="hero-console" aria-label="核心技术概览">
+          <div class="console-head">Engineering Focus</div>
+          <div class="console-tags">
+            <span>AUTOSAR CP</span>
+            <span>CAN / CAN FD</span>
+            <span>DoIP / UDS</span>
+          </div>
+        </aside>
       </div>
-      <aside class="hero-console" aria-label="核心技术概览">
-        <div class="console-head">
-          <span>Engineering Focus</span>
-          <span class="console-status"><i></i> Active</span>
-        </div>
-        <div class="console-main">
-          <span class="console-kicker">AUTOMOTIVE NETWORK</span>
-          <strong>稳定通信，<br>可诊断交付。</strong>
-        </div>
-        <div class="console-grid">
-          <div><strong>7</strong><span>主机厂项目</span></div>
-          <div><strong>4</strong><span>芯片平台</span></div>
-          <div><strong>AI</strong><span>工程效能</span></div>
-        </div>
-        <div class="console-tags" role="group" aria-label="核心技术">
-          <span>AUTOSAR CP</span>
-          <span>CAN / CAN FD</span>
-          <span>DoIP / UDS</span>
-        </div>
-      </aside>
     </div>
     <a class="scroll-cue" href="#about" aria-label="向下浏览"></a>
   </header>
@@ -1033,7 +968,7 @@
           <div class="about">
             <p>我是 Alan，一名嵌入式 / 汽车电子工程师，现居苏州。目前负责自动驾驶域控制器的通信协议栈开发与维护，关注车内与跨域通信的稳定性、实时性和可诊断性。</p>
             <p>日常工作围绕 AUTOSAR CP 配置集成、CAN/CANFD 与车载以太网、DoIP/DoCAN 诊断路由、SOME/IP、E2E 校验与网络管理展开，也参与 DBC → ARXML → 代码的自动化生成链路。</p>
-            <p>参与过奇瑞、赛力斯、广汽、北汽、江淮、东风、长城等主机厂的量产项目，平台覆盖地平线征程 6（J6B/J6M）、TI TDA4 与 RH850；同时开发 CAN 链路校验、协议分析、嵌入式工具与 AI 工作流。</p>
+            <p>开发平台覆盖地平线征程 6（J6B/J6M）、TI TDA4 与 RH850；同时通过公开项目探索 CAN 链路校验、协议分析、嵌入式工具与 AI 工作流。</p>
           </div>
           <div class="facts">
             <div class="fact">

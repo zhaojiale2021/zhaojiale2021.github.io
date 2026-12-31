@@ -26,6 +26,8 @@ Alan Zhao 的个人主页 —— 嵌入式 / 汽车电子工程师（AUTOSAR · 
 
 ```
 index.html                        # 页面全部内容：样式、结构、脚本都在这一个文件里
+assets/hero-bg.jpg                # 桌面端头图
+assets/hero-bg-mobile.webp        # AI 生成的手机端竖版头图
 scripts/sync_repos.py             # 刷新 index.html 里的公开仓库数据（页面的唯一数据源）
 .github/workflows/ci.yml          # HTML 结构 / 缓存 JSON / 死链检查
 .github/workflows/sync-repos.yml  # 定时刷新内置缓存并提交
