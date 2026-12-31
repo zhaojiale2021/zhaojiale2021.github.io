@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alan Zhao · 嵌入式 / 汽车电子工程师</title>
-  <meta name="description" content="Alan Zhao —— 嵌入式 / 汽车电子工程师，专注 AUTOSAR、CAN/CANFD、车载以太网、DoIP / SOME/IP 与域控制器底层开发，参与多家主机厂量产项目，现居苏州。">
+  <meta name="description" content="Alan Zhao —— 嵌入式 / 汽车电子工程师，专注 AUTOSAR CP、CAN/CANFD、车载以太网、DoIP / SOME/IP 与域控制器底层开发，现居苏州。">
   <meta name="author" content="Alan Zhao">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://avatars.githubusercontent.com">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Alan Zhao · 嵌入式 / 汽车电子工程师">
-  <meta property="og:description" content="专注 AUTOSAR、CAN/CANFD、车载以太网、DoIP / SOME/IP 与域控制器底层开发，参与多家主机厂量产项目，现居苏州。">
+  <meta property="og:description" content="专注 AUTOSAR CP、CAN/CANFD、车载以太网、DoIP / SOME/IP 与域控制器底层开发，现居苏州。">
   <meta property="og:url" content="https://zhaojiale2021.github.io/">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/86412178?v=4">
   <meta property="og:locale" content="zh_CN">
@@ -831,7 +831,7 @@
            alt="Alan Zhao 的头像" width="96" height="96" fetchpriority="high" decoding="async">
       <p class="eyebrow">嵌入式 / 汽车电子工程师</p>
       <h1>Alan Zhao</h1>
-      <p class="hero-desc">专注车载 AUTOSAR 通信协议栈、诊断路由与域控制器底层开发，关注通信链路的稳定性、实时性与可诊断性。</p>
+      <p class="hero-desc">专注车载 AUTOSAR 通信协议栈、诊断路由与域控制器底层开发，也用 Python、Rust 与 AI 工具提升嵌入式工程效率。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">查看项目</a>
         <a class="btn btn-ghost" href="https://github.com/zhaojiale2021" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -853,7 +853,7 @@
           <div class="about">
             <p>我是 Alan，一名嵌入式 / 汽车电子工程师，现居苏州。目前负责自动驾驶域控制器的通信协议栈开发与维护，关注车内与跨域通信的稳定性、实时性和可诊断性。</p>
             <p>日常工作围绕 AUTOSAR CP 配置集成、CAN/CANFD 与车载以太网、DoIP/DoCAN 诊断路由、SOME/IP、E2E 校验与网络管理展开，也参与 DBC → ARXML → 代码的自动化生成链路。</p>
-            <p>参与过奇瑞、赛力斯、广汽、北汽、江淮、东风、长城等主机厂的量产项目，平台覆盖地平线征程 6（J6B/J6M）、TI TDA4 与 RH850；平时用 Python 和 AI 工具把重复工作脚本化。</p>
+            <p>参与过奇瑞、赛力斯、广汽、北汽、江淮、东风、长城等主机厂的量产项目，平台覆盖地平线征程 6（J6B/J6M）、TI TDA4 与 RH850；同时开发 CAN 链路校验、协议分析、嵌入式工具与 AI 工作流。</p>
           </div>
           <div class="facts">
             <div class="fact">
@@ -866,7 +866,7 @@
             </div>
             <div class="fact">
               <span class="fact-label">平台与工具</span>
-              <span class="fact-value">J6B / J6M · TDA4 · RH850</span>
+              <span class="fact-value">J6B / J6M · TDA4 · RH850 · Python / Rust</span>
             </div>
           </div>
         </section>
@@ -969,7 +969,7 @@
   <button class="to-top" id="to-top" type="button" aria-label="返回顶部">↑</button>
   <script id="repo-data" type="application/json">
   {
-    "synced_at": "2026-12-28T11:29:30Z",
+    "synced_at": "2026-12-31T07:48:53Z",
     "repos": [
       {
         "name": "canvouch",
@@ -1135,6 +1135,7 @@
     const HIDDEN_REPOS = new Set([SITE_REPO, 'zhaojiale2021']);
     const NAME_MAP = {
       'vscode-agent-sdk-update': 'VS Code Agent SDK Cache',
+      'memory-sync': 'Agent Memory Sync',
       'omniview': 'Omniview',
       'autosar-busmirror-dissector': 'Autosar BusMirror Dissector',
       'USB2X': 'USB2X',
@@ -1142,6 +1143,7 @@
     };
     const DESC_MAP = {
       'vscode-agent-sdk-update': '为 VS Code / Insiders 预置 agent-host 的 claude / codex SDK 缓存，让本地 agent 在没有 Copilot 订阅时也能直接可用（本地与 SSH 远端）。',
+      'memory-sync': '通过 Git 在 Claude Code 工作区和多台机器之间同步与恢复 Agent Memory，保留长期项目上下文。',
       'omniview': '基于 Rust（ffmpeg-next + wgpu + egui）的 360° 全景视频播放器，支持普通视频/全景视频、多音轨、字幕、播放列表等。',
       'autosar-busmirror-dissector': 'AUTOSAR BusMirror 协议的 Wireshark Lua dissector，附带测试报文生成器，支持 CAN / LIN / FlexRay / Ethernet 样例。',
       'USB2X': '基于 STM32F072 的 USB 转 CAN 适配器固件，兼容 PEAK PCAN-USB 协议；CMake / xmake 双构建，支持五种板型。',

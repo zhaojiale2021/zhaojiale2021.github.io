@@ -81,6 +81,7 @@ python -m http.server 8000    # 访问 http://localhost:8000
 | [omniview](https://github.com/zhaojiale2021/omniview) | Rust 桌面视频播放器，支持 360° 全景视频（ffmpeg-next + wgpu + egui） |
 | [autosar-busmirror-dissector](https://github.com/zhaojiale2021/autosar-busmirror-dissector) | AUTOSAR BusMirror 协议的 Wireshark Lua dissector + 测试报文生成器 |
 | [vscode-agent-sdk-update](https://github.com/zhaojiale2021/vscode-agent-sdk-update) | 预置 VS Code / Insiders 的 agent-host SDK 缓存，没有 Copilot 订阅也能用本地 agent |
+| [memory-sync](https://github.com/zhaojiale2021/memory-sync) | 通过 Git 在 Claude Code 工作区与多台机器之间同步 Agent Memory |
 
 ## 说明
 
