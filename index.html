@@ -301,15 +301,27 @@
       content: "";
       position: absolute;
       inset: 0;
-      /* 参考站的暗化遮罩：均匀 rgba(0,0,0,.3)，不做底部渐变——内容区是直接盖上来的 */
-      background: rgba(8, 12, 22, .38);
+      background: linear-gradient(90deg, rgba(5, 12, 24, .72), rgba(5, 12, 24, .48) 58%, rgba(5, 12, 24, .62));
     }
-    .hero-inner { position: relative; z-index: 2; max-width: 720px; }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: center;
+      width: 100%;
+      max-width: 1120px;
+      text-align: left;
+    }
+    .hero-copy { max-width: 680px; }
+    .hero-profile { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
     .hero-avatar {
       display: block;
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 24px;
+      flex: none;
+      width: 88px;
+      height: 88px;
+      margin: 0;
       border: 3px solid rgba(255, 255, 255, .82);
       border-radius: 50%;
       background: #fff;
@@ -319,7 +331,7 @@
     }
     .hero-avatar:hover { transform: scale(1.06); }
     .eyebrow {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: #bfe4fb;
       font-size: 12px;
       font-weight: 600;
@@ -327,7 +339,7 @@
       text-transform: uppercase;
     }
     .hero h1 {
-      margin: 0 0 16px;
+      margin: 0;
       color: var(--hero-fg);
       font-size: clamp(38px, 6vw, 58px);
       font-weight: 800;
@@ -337,16 +349,16 @@
     }
     .hero-desc {
       max-width: 620px;
-      margin: 0 auto 30px;
+      margin: 0 0 28px;
       color: rgba(255, 255, 255, .78);
       font-size: clamp(15px, 2vw, 17px);
       line-height: 1.75;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 0;
       margin: 34px 0 0;
       padding: 0;
@@ -367,14 +379,84 @@
       background: currentColor;
       opacity: .5;
     }
-    .hero-avatar, .eyebrow, .hero h1, .hero-desc, .hero-actions, .hero-meta {
+    .hero-console {
+      position: relative;
+      overflow: hidden;
+      min-height: 330px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .045));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .hero-console::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -70px;
+      bottom: -100px;
+      border: 1px solid rgba(73, 177, 245, .38);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(73, 177, 245, .035), 0 0 0 56px rgba(73, 177, 245, .025);
+    }
+    .console-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .62);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+    .console-status { display: inline-flex; align-items: center; gap: 7px; color: #a6ddff; }
+    .console-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #55d68a;
+      box-shadow: 0 0 12px rgba(85, 214, 138, .75);
+    }
+    .console-main { position: relative; padding: 28px 0 24px; }
+    .console-kicker { display: block; margin-bottom: 9px; color: #81cffa; font-size: 10px; letter-spacing: .18em; }
+    .console-main strong { color: #fff; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; letter-spacing: -.02em; }
+    .console-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .console-grid div {
+      min-width: 0;
+      padding: 12px 8px;
+      border: 1px solid rgba(255, 255, 255, .10);
+      border-radius: 8px;
+      background: rgba(4, 13, 24, .26);
+      text-align: center;
+    }
+    .console-grid strong { display: block; color: #fff; font-size: 19px; line-height: 1.1; }
+    .console-grid span { display: block; margin-top: 5px; color: rgba(255, 255, 255, .58); font-size: 10px; }
+    .console-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .console-tags span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(73, 177, 245, .12);
+      color: #bfe4fb;
+      font-size: 10px;
+    }
+    .hero-profile, .hero-desc, .hero-actions, .hero-meta, .hero-console {
       animation: heroIn .9s cubic-bezier(.22, 1, .36, 1) backwards;
     }
-    .eyebrow { animation-delay: .06s; }
-    .hero h1 { animation-delay: .12s; }
+    .hero-profile { animation-delay: .06s; }
     .hero-desc { animation-delay: .18s; }
     .hero-actions { animation-delay: .24s; }
     .hero-meta { animation-delay: .30s; }
+    .hero-console { animation-delay: .36s; }
     @keyframes heroIn {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: none; }
@@ -494,6 +576,7 @@
 
     /* ---------- 关于 ---------- */
     .about p { margin: 0 0 12px; color: var(--text-soft); font-size: 15px; }
+    .about p:first-child { color: var(--heading); font-size: 16px; line-height: 1.8; }
     .about p:last-child { margin-bottom: 0; }
     .facts {
       display: grid;
@@ -525,6 +608,16 @@
       background: var(--card);
       transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-color .3s ease;
     }
+    .repo-card.featured {
+      grid-column: 1 / -1;
+      min-height: 178px;
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(73, 177, 245, .07), transparent 58%),
+        var(--card);
+    }
+    .repo-card.featured .repo-desc { max-width: 760px; font-size: 14px; }
+    .repo-card.featured .repo-name { font-size: 17px; }
     .repo-card::before {
       content: "";
       position: absolute;
@@ -713,6 +806,27 @@
     .site-info span:first-child { color: var(--muted); }
     .site-info span:last-child { color: var(--text-soft); text-align: right; }
 
+    /* ---------- 收尾 CTA ---------- */
+    .closing-cta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 1080px;
+      margin: 0 auto 24px;
+      padding: 26px 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, var(--accent-soft), var(--card) 72%);
+      box-shadow: var(--shadow-sm);
+    }
+    .closing-cta p { margin: 0 0 3px; color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+    .closing-cta h2 { margin: 0; font-size: clamp(18px, 3vw, 24px); line-height: 1.35; }
+    .closing-cta .btn { flex: none; }
+
     /* ---------- 页脚 ---------- */
     .footer {
       position: relative;
@@ -777,6 +891,7 @@
       .layout { grid-template-columns: 1fr; }
       .sidebar { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .profile-card { grid-row: span 2; }
+      .hero-inner { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
     }
     @media (max-width: 720px) {
       .nav-inner { height: 56px; gap: 12px; }
@@ -789,7 +904,15 @@
         /* iOS 不支持 fixed attachment，退回普通滚动 */
         background-attachment: scroll;
       }
-      .hero-avatar { width: 92px; height: 92px; margin-bottom: 20px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 24px; text-align: left; }
+      .hero-copy { max-width: 620px; }
+      .hero-profile { margin-bottom: 20px; }
+      .hero-avatar { width: 76px; height: 76px; }
+      .hero-console { min-height: 0; padding: 16px; }
+      .console-main { padding: 18px 0 16px; }
+      .console-main strong { font-size: 22px; }
+      .console-grid div { padding: 9px 5px; }
+      .console-tags { display: none; }
       .hero h1 { font-size: clamp(36px, 12vw, 48px); }
       .hero-desc { margin-bottom: 24px; }
       .hero-meta { max-width: 280px; margin: 28px auto 0; row-gap: 8px; }
@@ -801,10 +924,17 @@
       .facts { grid-template-columns: 1fr; }
       .repo-grid { grid-template-columns: 1fr; }
       .repo-card { min-height: 0; }
+      .repo-card.featured { grid-column: auto; min-height: 0; }
       .sidebar { display: flex; }
       .sidebar .card { padding: 20px; }
       .section-head { align-items: flex-start; }
       .section-link { margin-top: 2px; }
+      .closing-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        margin: 0 16px 24px;
+        padding: 22px 20px;
+      }
     }
     @media (max-width: 420px) {
       .brand-role { display: none; }
@@ -851,20 +981,46 @@
 
   <header class="hero" id="top">
     <div class="hero-inner">
-      <img class="hero-avatar" src="https://avatars.githubusercontent.com/u/86412178?v=4"
-           alt="Alan Zhao 的头像" width="96" height="96" fetchpriority="high" decoding="async">
-      <p class="eyebrow">嵌入式 / 汽车电子工程师</p>
-      <h1>Alan Zhao</h1>
-      <p class="hero-desc">专注车载 AUTOSAR 通信协议栈、诊断路由与域控制器底层开发，也用 Python、Rust 与 AI 工具提升嵌入式工程效率。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">查看项目</a>
-        <a class="btn btn-ghost" href="https://github.com/zhaojiale2021" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <div class="hero-copy">
+        <div class="hero-profile">
+          <img class="hero-avatar" src="https://avatars.githubusercontent.com/u/86412178?v=4"
+               alt="Alan Zhao 的头像" width="104" height="104" fetchpriority="high" decoding="async">
+          <div>
+            <p class="eyebrow">嵌入式 / 汽车电子工程师</p>
+            <h1>Alan Zhao</h1>
+          </div>
+        </div>
+        <p class="hero-desc">专注车载 AUTOSAR 通信协议栈、诊断路由与域控制器底层开发，也用 Python、Rust 与 AI 工具提升嵌入式工程效率。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">查看项目</a>
+          <a class="btn btn-ghost" href="https://github.com/zhaojiale2021" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <ul class="hero-meta">
+          <li>苏州</li>
+          <li>自动驾驶域控</li>
+          <li>主机厂量产项目</li>
+        </ul>
       </div>
-      <ul class="hero-meta">
-        <li>苏州</li>
-        <li>自动驾驶域控</li>
-        <li>主机厂量产项目</li>
-      </ul>
+      <aside class="hero-console" aria-label="核心技术概览">
+        <div class="console-head">
+          <span>Engineering Focus</span>
+          <span class="console-status"><i></i> Active</span>
+        </div>
+        <div class="console-main">
+          <span class="console-kicker">AUTOMOTIVE NETWORK</span>
+          <strong>稳定通信，<br>可诊断交付。</strong>
+        </div>
+        <div class="console-grid">
+          <div><strong>7</strong><span>主机厂项目</span></div>
+          <div><strong>4</strong><span>芯片平台</span></div>
+          <div><strong>AI</strong><span>工程效能</span></div>
+        </div>
+        <div class="console-tags" role="group" aria-label="核心技术">
+          <span>AUTOSAR CP</span>
+          <span>CAN / CAN FD</span>
+          <span>DoIP / UDS</span>
+        </div>
+      </aside>
     </div>
     <a class="scroll-cue" href="#about" aria-label="向下浏览"></a>
   </header>
@@ -985,6 +1141,14 @@
       </aside>
     </div>
   </div>
+
+  <section class="closing-cta reveal" aria-label="继续探索">
+    <div>
+      <p>持续关注</p>
+      <h2>让车载通信更稳定，也更易诊断。</h2>
+    </div>
+    <a class="btn btn-primary" href="#projects">浏览公开项目 ↗</a>
+  </section>
 
   <footer class="footer">
     <p>© <span id="year"></span> Alan Zhao · 本页由 GitHub Pages 托管</p>
@@ -1210,9 +1374,10 @@
       const grid = document.createElement('div');
       grid.className = 'repo-grid';
 
-      projects.forEach(repo => {
+      projects.forEach((repo, index) => {
         const card = document.createElement('article');
         card.className = 'repo-card';
+        if (index === 0) card.classList.add('featured');
 
         const head = document.createElement('div');
         head.className = 'repo-head';
