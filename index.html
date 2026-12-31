@@ -45,6 +45,7 @@
   </script>
   <style>
     :root {
+      color-scheme: light;
       --bg: #ffffff;
       --bg-soft: #f6f8fa;
       --card: #ffffff;
@@ -76,6 +77,7 @@
       --radius: 8px;
     }
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg: #0d0d0d;
       --bg-soft: #161616;
       --card: #1b1b1b;
@@ -116,7 +118,10 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       transition: background .3s ease, color .3s ease;
+      scrollbar-gutter: stable;
     }
+    p { text-wrap: pretty; }
+    .hero h1, .hero-desc, .section-title { text-wrap: balance; }
     h1, h2, h3 { color: var(--heading); }
     a { color: var(--accent-text); text-decoration: none; transition: color .3s ease; }
     a:hover { color: var(--accent-text-hover); text-decoration: underline; }
@@ -192,7 +197,7 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      max-width: 1080px;
+      max-width: 1120px;
       height: 60px;
       margin: 0 auto;
       padding: 0 20px;
@@ -302,9 +307,9 @@
     .hero-inner { position: relative; z-index: 2; max-width: 720px; }
     .hero-avatar {
       display: block;
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 22px;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 24px;
       border: 3px solid rgba(255, 255, 255, .82);
       border-radius: 50%;
       background: #fff;
@@ -331,10 +336,11 @@
       text-shadow: rgba(0, 0, 0, .15) 2px 2px 4px;
     }
     .hero-desc {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 30px;
       color: rgba(255, 255, 255, .78);
       font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.75;
     }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .hero-meta {
@@ -429,7 +435,7 @@
     .btn-ghost:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .45); }
     .btn-block { width: 100%; }
     /* ---------- 页面骨架 ---------- */
-    .page { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 40px 20px 64px; }
+    .page { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 40px 20px 64px; }
     .layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 320px;
@@ -453,6 +459,9 @@
     }
     .main-col > .card + .card { margin-top: 20px; }
     .sidebar { display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 901px) {
+      .sidebar { position: sticky; top: 80px; }
+    }
     .sidebar .card { padding: 22px; }
     section[id] { scroll-margin-top: 80px; }
     main[id] { scroll-margin-top: 80px; }
@@ -470,7 +479,7 @@
       align-items: center;
       gap: 10px;
       margin: 0 0 18px;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -.01em;
     }
@@ -508,6 +517,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-height: 210px;
       overflow: hidden;
       padding: 18px;
       border: 1px solid var(--border);
@@ -765,6 +775,8 @@
 
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .profile-card { grid-row: span 2; }
     }
     @media (max-width: 720px) {
       .nav-inner { height: 56px; gap: 12px; }
@@ -773,14 +785,26 @@
       .hero {
         min-height: 100vh;
         min-height: 100svh;
-        padding: 110px 20px 84px;
+        padding: 96px 20px 76px;
         /* iOS 不支持 fixed attachment，退回普通滚动 */
         background-attachment: scroll;
       }
-      .page { padding: 28px 16px 48px; }
+      .hero-avatar { width: 92px; height: 92px; margin-bottom: 20px; }
+      .hero h1 { font-size: clamp(36px, 12vw, 48px); }
+      .hero-desc { margin-bottom: 24px; }
+      .hero-meta { max-width: 280px; margin: 28px auto 0; row-gap: 8px; }
+      .hero-meta li { padding: 0 8px; }
+      .hero-meta li + li { padding-left: 16px; }
+      .hero-meta li + li::before { left: 3px; }
+      .page { padding: 24px 16px 44px; }
       .card { padding: 20px; }
       .facts { grid-template-columns: 1fr; }
       .repo-grid { grid-template-columns: 1fr; }
+      .repo-card { min-height: 0; }
+      .sidebar { display: flex; }
+      .sidebar .card { padding: 20px; }
+      .section-head { align-items: flex-start; }
+      .section-link { margin-top: 2px; }
     }
     @media (max-width: 420px) {
       .brand-role { display: none; }
